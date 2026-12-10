@@ -274,15 +274,16 @@
   <!-- Main CSS File -->
   <link href="/assets/css/main.css" rel="stylesheet">
   <script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
 (function (w, d, id) {
   if (navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || w.doNotTrack === "1") return;
-  w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+  // Google's snippet: <script async src="https://www.googletagmanager.com/gtm.js?id=..."> + the lines below
   var s = d.createElement("script");
   s.async = true;
-  s.src = "https://www.googletagmanager.com/gtm.js?id=" + id;
+  s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(id);
   d.head.appendChild(s);
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = function () { w.dataLayer.push(arguments); };
+  w.gtag("js", new Date());
 })(window, document, "GTM-PJD5T64P");
 </script>
 

@@ -201,15 +201,16 @@
   <!-- Main CSS File -->
   <link href="/assets/css/main.css" rel="stylesheet">
   <script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
 (function (w, d, id) {
   if (navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || w.doNotTrack === "1") return;
-  w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+  // Google's snippet: <script async src="https://www.googletagmanager.com/gtm.js?id=..."> + the lines below
   var s = d.createElement("script");
   s.async = true;
-  s.src = "https://www.googletagmanager.com/gtm.js?id=" + id;
+  s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(id);
   d.head.appendChild(s);
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = function () { w.dataLayer.push(arguments); };
+  w.gtag("js", new Date());
 })(window, document, "GTM-PJD5T64P");
 </script>
 
@@ -341,7 +342,7 @@ function gtag(){dataLayer.push(arguments);}
 
           <div class="privacy-section">
             <h2>Website Analytics and Cookies</h2>
-            <p>We use <strong>Google Analytics</strong>, loaded through Google Tag Manager, to understand how visitors use the Website, such as which pages are viewed most and how people find us. Google Analytics uses cookies and similar technologies to collect information about your visit, which Google processes on our behalf. We use these reports in summary form to improve the Website. Google Analytics is the only tracking technology we use on the Website. We do not use advertising or remarketing cookies, and we do not use analytics to identify individual visitors.</p>
+            <p>We use <strong>Google Analytics</strong> to understand how visitors use the Website, such as which pages are viewed most and how people find us. Google Analytics uses cookies and similar technologies to collect information about your visit, which Google processes on our behalf. We use these reports in summary form to improve the Website. Google Analytics is the only tracking technology we use on the Website. We do not use advertising or remarketing cookies, and we do not use analytics to identify individual visitors.</p>
             <p>Google's use of this information is governed by Google's own terms and privacy policy. To learn more, see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from sites that use its services<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
 
             <h3>Your Analytics Choices</h3>
@@ -387,7 +388,7 @@ function gtag(){dataLayer.push(arguments);}
                       <td>Delivers contact form messages to our office by email</td>
                     </tr>
                     <tr>
-                      <td>Google Analytics and Google Tag Manager</td>
+                      <td>Google Analytics</td>
                       <td>Measure how the Website is used</td>
                     </tr>
                     <tr>
